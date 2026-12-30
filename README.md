@@ -1,22 +1,49 @@
 # sombra-sc
 
-Where are street trees missing in Santa Catarina, Brazil?
+**Where are street trees missing in Santa Catarina?** ("Sombra" is Portuguese for shade.)
 
-Version 1 ranks the 295 cities of the state by the share of households, schools
-and health facilities on streets without trees (IBGE, 2022 Census, tables 9585
-and 10051). The result is in [`data/ranking.csv`](data/ranking.csv).
+- **Santa Catarina (SC)** is a state in southern Brazil, with 295 cities.
+- **IBGE** is Brazil's national statistics institute, which runs the Census.
+- A **census tract** is a small area, usually a group of blocks, used to collect and publish Census data.
 
-| CSV column | Meaning |
+![Share of households on streets with no trees in the 15 largest cities of Santa Catarina with 10,000 or more surveyed households](docs/ranking.png)
+
+In the urban areas surveyed by the 2022 Census, 58.5% of households in the state
+were on streets with no trees. Among the cities in the chart, the share goes from
+28.1% (Balneário Camboriú) to 85.2% (São José).
+
+## Why it matters
+
+Street trees give shade. [NSC Total](https://www.nsctotal.com.br/noticias/brusque-e-a-cidade-menos-arborizada-do-brasil-mostra-levantamento-do-ibge),
+a local news site (in Portuguese), reports that Santa Catarina has the second
+lowest share of tree-lined streets in Brazil.
+
+Surfaces in a city can differ a lot in temperature. On the morning of
+December 25, 2026, the satellite measured 50.3 °C at a point in downtown
+Joinville and 36.6 °C in a forested area 2.7 km away.
+
+![Satellite image and surface temperature of Joinville](docs/joinville-satellite.png)
+
+These are single points on one day. They do not show that missing street trees
+cause the difference, and this version does not analyze temperature.
+
+## What is in the data
+
+[`data/ranking.csv`](data/ranking.csv) has one row for each of the 295 cities:
+
+| Column | Meaning |
 | --- | --- |
 | `geocode` | IBGE city code |
-| `cidade` | city name |
-| `domicilios` | households surveyed |
-| `pct_domicilios` | % of households on streets without trees |
-| `pct_ensino` | % of schools on streets without trees |
-| `pct_saude` | % of health facilities on streets without trees |
+| `city` | city name |
+| `households` | households surveyed |
+| `pct_households` | % of households on streets with no trees |
+| `pct_schools` | % of schools on streets with no trees |
+| `pct_health` | % of health facilities on streets with no trees |
 
-Small cities can top the ranking with very few households, so check
-`domicilios` before comparing them.
+**Why is Paial in the CSV but not in the chart?** Paial ranks first in the CSV,
+with 100% of its households on streets with no trees, but it has only 196
+surveyed households. The CSV lists every city. The chart only takes cities with
+10,000 or more, so that very small places are not compared with large ones.
 
 ## Run it
 
@@ -28,26 +55,63 @@ You need Docker (running), Python 3.10+ and Git. Run these from the project fold
    cp .env.example .env
    ```
 
-2. Start the database and install the dependencies:
+2. Start the database and create a Python environment:
 
    ```sh
    docker compose up -d --wait
    python -m venv .venv
    ```
 
-3. Activate the environment: `.venv\Scripts\Activate.ps1` on Windows
-   (PowerShell), or `source .venv/bin/activate` on Linux and macOS. Then:
+3. Activate it with `.venv\Scripts\Activate.ps1` on Windows (PowerShell), or
+   `source .venv/bin/activate` on Linux and macOS. Then:
 
    ```sh
    pip install -r requirements.txt
    ```
 
-4. Collect from the IBGE API, build the ranking and test it:
+4. Collect from the IBGE API, build the ranking, draw the chart and test:
 
    ```sh
    python collect/ibge_cities.py
    docker compose exec -T db psql -U sombra -d sombra -v ON_ERROR_STOP=1 --csv -f /sql/ranking.sql -o /data/ranking.csv
-   python -m pytest
+   python scripts/plot_ranking.py
+   pytest
    ```
 
 The database listens on port 5433. To stop it, run `docker compose down`.
+
+## Decisions
+
+- **Raw responses are kept.** The IBGE answer is stored in PostgreSQL as it
+  arrived, and the ranking is computed from it in SQL.
+- **Only the latest collection counts,** so collecting twice does not duplicate cities.
+- **IBGE symbols:** `-` means zero; `X` and `...` are treated as missing values.
+- **Chart cutoff:** of the cities with 10,000+ surveyed households, only the 15
+  with the most households are drawn. It is **not** a list of the 15 worst:
+  some smaller cities have higher shares than most of those shown.
+- **State average:** the 58.5% is IBGE's figure for the whole state, not an
+  average of the city percentages.
+
+## Limitations
+
+- The data is a 2022 snapshot. Trees planted or removed since then do not show.
+- It covers the surveyed urban areas only.
+- IBGE counts trees on the street, at least 1.70 m tall. Backyards and nearby
+  forest are left out.
+- It says whether a street has trees, not how much shade they give.
+- A city percentage hides differences between neighborhoods.
+- Percentages from small cities rest on few households, schools or health facilities.
+
+## Roadmap
+
+1. **City ranking** (this version, done).
+2. One city, tract by tract, starting with Joinville.
+3. Surface temperature from Landsat satellite images.
+4. A map of where to start planting.
+
+Details in the [proposal](docs/proposal.md).
+
+## Credits
+
+Data from [IBGE](https://www.ibge.gov.br/) (2022 Census, tables 9585 and 10051).
+Satellite image: Landsat 9 (USGS), via Microsoft Planetary Computer.
