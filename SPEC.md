@@ -20,3 +20,99 @@ Airflow, dbt, PostGIS, satellite processing, Streamlit
   - Joinville 44.3 / 44.3 / 34.4
 - The chart shows cities with 10,000+ surveyed households, at most the 15
   with the most households, and marks the state average (58.5%)
+
+# Version 2: Florianópolis, tract by tract
+
+An interactive map showing where streets have no trees in Florianópolis
+(IBGE code 4205407), one census tract at a time.
+
+Work in two phases. **Stop after Phase A and wait for approval.**
+
+## Decisions already made
+
+| Topic | Decision |
+| --- | --- |
+| City | Florianópolis only, but keep the city code in one place so it can change |
+| Color | % of surveyed households on streets with no trees |
+| On click | Neighborhood (if available), % with no trees, surveyed households, residents, median income, children aged 0-9, people aged 60+ |
+| Income | Median, not mean: IBGE's 2026 note says outliers distort the mean |
+| Minimum | Fewer than 30 surveyed households: gray, no percentage shown |
+| No data | Gray and labeled. Never 0% |
+| Color ranges | Fixed: 0-20, 20-40, 40-60, 60-80, 80-100 |
+| Language | Portuguese and English, switched by a button |
+| Map format | Static page that works without a server or database |
+
+## Data
+
+Base URL: `https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/`
+
+| Data | Path | Size |
+| --- | --- | --- |
+| Trees by tract | `Agregados_por_Setores_Censitarios_Caracteristicas_urbanisticas_do_entorno_dos_domicilios/Agregados_por_Setor_csv/Agregados_por_setores_entorno_domic%c3%adlios_BR.zip` | 11 MB |
+| Trees dictionary | `Agregados_por_Setores_Censitarios_Caracteristicas_urbanisticas_do_entorno_dos_domicilios/dicionarios_de_dados_entorno.zip` | 26 KB |
+| Income by tract | `Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/Agregados_por_setores_renda_responsavel_BR_20260508_csv.zip` | 8.9 MB |
+| Income dictionary | `Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/dicionario_de_dados_renda_responsavel_20260508.xlsx` | 10 KB |
+| Age by tract | `Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/Agregados_por_setores_demografia_BR.zip` | 22 MB |
+| General dictionary | `Agregados_por_Setores_Censitarios/dicionario_de_dados_agregados_por_setores_censitarios_20261113.xlsx` | 121 KB |
+| Tract shapes, SC | `Agregados_por_Setores_Censitarios/malha_com_atributos/setores/gpkg/UF/SC/SC_setores_CD2022.gpkg` | 116 MB |
+
+Nobody on this project has opened these files yet. Do not guess column names:
+read the dictionaries first.
+
+## Phase A: data
+
+1. Download the files to `data/raw/` (not in Git). Skip files already there.
+2. Before writing any loading code, report: delimiter, encoding, the exact
+   columns chosen for each field above with their dictionary descriptions,
+   the coordinate system of the shapes, and how missing values appear.
+3. Switch Docker to PostgreSQL 16 with PostGIS, still on port 5433. The local
+   PostgreSQL 18.1 on port 5432 must not be touched. Use a new volume and
+   rerun the Version 1 collector.
+4. Load only Florianópolis. Keep the tract code as text.
+5. Join trees, income, age and shapes by tract code into one table, one row
+   per tract.
+6. Report, then stop:
+   - tracts in the shapes, tracts with tree data, and tracts missing from each
+   - how many tracts turn gray, split by reason
+   - the comparison with the city total below
+   - the 5 tracts with the highest and the 5 with the lowest percentage
+
+### Phase A is done when
+
+- Tract codes are unique and every tract with tree data has a shape
+- Percentages are between 0 and 100
+- Suppressed values (`X`) are null, never zero, including when only the
+  "no trees" cell is suppressed
+- The sum of tracts is within 1% of the city total from IBGE table 9585:
+  - surveyed households: 217,221
+  - on streets with no trees: 119,284 (54.9%)
+  - not declared: 306
+- Running it twice does not duplicate rows
+- Version 1 tests still pass
+
+If the sum is off by more than 1%, stop and show the difference. Do not change
+the tolerance or the test.
+
+## Phase B: map
+
+1. Export the tracts to GeoJSON in EPSG:4326, simplified, under 3 MB, with no
+   visible gaps between neighboring tracts.
+2. Build a static page in `map/`: colored tracts, legend with gray explained,
+   click panel, PT/EN button, source and year. Use a color-blind safe scale.
+3. Show on the page, in both languages: "Trees counted in 2022, on public
+   streets only. Backyards and nearby forest are not included."
+4. Make it work on a phone screen.
+5. Add a section to the README with a screenshot and how to open the map.
+
+### Phase B is done when
+
+- It opens locally with one command, with the database turned off
+- The number on click matches the database for 3 tracts, checked by a test
+- The PT/EN button changes every text, including legend and number format
+  (54,9% and 54.9%)
+- No text says or suggests that missing trees cause heat
+
+## Out of scope
+
+Satellite temperature, priority list, dbt, Airflow, other cities, publishing
+online. No push.
