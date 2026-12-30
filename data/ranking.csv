@@ -1,4 +1,4 @@
-geocode,cidade,domicilios,pct_domicilios,pct_ensino,pct_saude
+geocode,city,households,pct_households,pct_schools,pct_health
 4211876,Paial - SC,196,100.0,100.0,100.0
 4202602,Bom Retiro - SC,2228,98.7,100.0,100.0
 4201109,Anitápolis - SC,546,98.4,100.0,100.0

@@ -15,9 +15,9 @@ API = os.getenv("IBGE_URL", "https://servicodados.ibge.gov.br/api/v3/agregados")
 # name: (table, variable, filter). Category 200 = total, 72278 = street without trees.
 # The names are stored in the database and read by sql/ranking.sql.
 QUERIES = {
-    "domicilios": (9585, 9599, "11275[91176]|14[200,72278]"),  # households
-    "ensino": (10051, 13324, "3[490]|14[200,72278]"),  # schools
-    "saude": (10051, 13324, "3[491]|14[200,72278]"),  # health facilities
+    "households": (9585, 9599, "11275[91176]|14[200,72278]"),
+    "schools": (10051, 13324, "3[490]|14[200,72278]"),
+    "health": (10051, 13324, "3[491]|14[200,72278]"),
 }
 
 
@@ -39,12 +39,12 @@ def fetch(table, variable, category_filter, attempts=4):
 def main():
     with psycopg.connect(os.environ["DATABASE_URL"]) as con:
         con.execute("create schema if not exists raw")
-        con.execute("""create table if not exists raw.ibge_entorno (
-            consulta text, coletado_em timestamptz default now(), resposta jsonb)""")
+        con.execute("""create table if not exists raw.ibge_surroundings (
+            query text, collected_at timestamptz default now(), response jsonb)""")
         for name, query in QUERIES.items():
             data = fetch(*query)
             con.execute(
-                "insert into raw.ibge_entorno (consulta, resposta) values (%s, %s)",
+                "insert into raw.ibge_surroundings (query, response) values (%s, %s)",
                 (name, json.dumps(data)),
             )
             print(name, len(data[0]["resultados"][0]["series"]), "cities")
