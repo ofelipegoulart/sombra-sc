@@ -133,11 +133,20 @@ The database listens on port 5433. To stop it, run `docker compose down`.
 
 ## Limitations
 
-- The data is a 2022 snapshot. Trees planted or removed since then do not show.
+- **Nearby forest is not counted.** The survey covers street trees, not
+  hillsides or backyards. A neighborhood next to a forest, such as Saco dos
+  Limões, may be cooler than its number suggests.
+- **Busy streets with few homes weigh little.** The percentage counts
+  households, not people passing by. A commercial street without shade can
+  affect many workers and bus riders and barely change the result.
+- **Only one side of the street counts.** IBGE recorded trees on the
+  household's own block face and on the central median, not on the opposite
+  sidewalk.
+- **It counts trees, not shade.** Trees under 1.70 m were left out, and the
+  data does not describe canopy size.
+- **The data comes from the 2022 Census.** Trees planted or cut since then
+  do not appear.
 - It covers the surveyed urban areas only.
-- IBGE counts trees on the street, at least 1.70 m tall. Backyards and nearby
-  forest are left out.
-- It says whether a street has trees, not how much shade they give.
 - A city percentage hides differences between neighborhoods.
 - Percentages from small cities rest on few households, schools or health facilities.
 

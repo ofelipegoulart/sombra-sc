@@ -32,6 +32,7 @@ window.I18N = {
     "people_60_plus": "Pessoas com 60 anos ou mais",
     "missing": "sem dado",
     "note": "Árvores contadas em 2022, apenas em vias públicas. Quintais e matas próximas não entram.",
+    "note_side": "Só contam as árvores do lado da rua do domicílio e do canteiro central.",
     "source": "Fonte: IBGE, Censo Demográfico 2022, dados por setor censitário.",
     "credit_data": "Dados do mapa de ruas de"
   },
@@ -68,6 +69,7 @@ window.I18N = {
     "people_60_plus": "People aged 60 and over",
     "missing": "no data",
     "note": "Trees counted in 2022, on public streets only. Backyards and nearby forest are not included.",
+    "note_side": "Only trees on the household's side of the street and on the central median are counted.",
     "source": "Source: IBGE, 2022 Census, data by census tract.",
     "credit_data": "Street map data from"
   }
