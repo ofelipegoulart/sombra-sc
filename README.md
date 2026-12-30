@@ -50,11 +50,35 @@ surveyed households. The CSV lists every city. The chart only takes cities with
 ## Census tracts (Version 2, in progress)
 
 For Florianópolis, the four IBGE files by census tract are joined into the
-`tracts` table, one row per tract. There is no map yet.
+`tracts` table, one row per tract, and shown on the map below.
 
 The column `median_income_heads_with_income` is the **median monthly income of
 household heads who have an income**. It is not family income: it leaves out
 what other residents earn, and heads with no income.
+
+## The map
+
+![Map of Florianópolis by census tract, colored by the share of households on streets with no trees, with one tract selected](docs/map.png)
+
+The map is a static page in [`map/`](map/). Open it with one command, from the
+project folder. No server or database is needed:
+
+| System | Command |
+| --- | --- |
+| Windows | `start map/index.html` |
+| macOS | `open map/index.html` |
+| Linux | `xdg-open map/index.html` |
+
+It works in Portuguese and English. The street map behind the tracts comes from
+[OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://openmaptiles.org),
+with data from [OpenStreetMap](https://www.openstreetmap.org/copyright); without
+internet, the tracts still show. Tracts with fewer than 30 surveyed households,
+or gray with 1 to 29 occupied households, show only the
+neighborhood and why they are gray. The 8 water tracts (no residents) are not
+drawn. Neighborhood and street names appear above the colors.
+
+Trees counted in 2022, on public streets only. Backyards and nearby forest are
+not included.
 
 ## Run it
 
@@ -81,7 +105,7 @@ You need Docker (running), Python 3.10+ and Git. Run these from the project fold
    ```
 
 4. Collect from the IBGE API, build the ranking, draw the chart, load the census
-   tracts (the download is about 165 MB) and test:
+   tracts (the download is about 165 MB), export the map data and test:
 
    ```sh
    python collect/ibge_cities.py
@@ -89,6 +113,7 @@ You need Docker (running), Python 3.10+ and Git. Run these from the project fold
    python scripts/plot_ranking.py
    python collect/download_tract_files.py
    python collect/ibge_tracts.py
+   python scripts/export_map.py
    pytest
    ```
 
@@ -129,6 +154,8 @@ Details in the [proposal](docs/proposal.md).
 
 Data from [IBGE](https://www.ibge.gov.br/) (2022 Census, tables 9585 and 10051).
 Satellite image: Landsat 9 (USGS), via Microsoft Planetary Computer.
+Map library: [MapLibre GL JS](https://maplibre.org) 5.24.1, under its own
+[license](map/vendor/LICENSE.txt).
 
 The code is under the [MIT License](LICENSE). The data belongs to its sources,
 and the license does not cover it.

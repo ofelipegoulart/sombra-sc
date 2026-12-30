@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 data-i18n="title"></h1>
+    <div class="buttons">
+      <button id="streets" type="button"></button>
+      <button id="language" type="button" data-i18n="switch_language"></button>
+    </div>
+  </header>
+
+  <main>
+    <div id="map"></div>
+
+    <details id="legend" open>
+      <summary data-i18n="legend_title"></summary>
+      <ul>
+        <li><span style="background:#fef0d9"></span><em data-i18n="range_1"></em></li>
+        <li><span style="background:#fdcc8a"></span><em data-i18n="range_2"></em></li>
+        <li><span style="background:#fc8d59"></span><em data-i18n="range_3"></em></li>
+        <li><span style="background:#e34a33"></span><em data-i18n="range_4"></em></li>
+        <li><span style="background:#b30000"></span><em data-i18n="range_5"></em></li>
+      </ul>
+      <p><span class="gray"></span><strong data-i18n="gray_title"></strong></p>
+      <ul class="reasons">
+        <li data-i18n="no_data"></li>
+        <li data-i18n="suppressed"></li>
+        <li data-i18n="under_30"></li>
+      </ul>
+    </details>
+
+    <section id="panel" aria-live="polite" hidden>
+      <button id="close" type="button">×</button>
+      <dl></dl>
+      <p class="message"></p>
+    </section>
+
+    <p id="hint" data-i18n="hint"></p>
+  </main>
+
+  <footer>
+    <p data-i18n="note"></p>
+    <p data-i18n="source"></p>
+    <p id="credit" hidden>
+      <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>
+      <a href="https://openmaptiles.org" target="_blank" rel="noopener">© OpenMapTiles</a>
+      <span data-i18n="credit_data"></span>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+    </p>
+  </footer>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="i18n.js"></script>
+  <script src="tracts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

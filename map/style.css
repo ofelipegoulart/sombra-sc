@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; font: 15px/1.4 system-ui, sans-serif; color: #161616; background: #fcfcfb; }
+[hidden] { display: none !important; }
+
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 14px; }
+h1 { font-size: 18px; margin: 0; }
+.buttons { display: flex; gap: 8px; }
+button { font: inherit; padding: 6px 12px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
+button:disabled { color: #666; background: #eee; cursor: default; }
+
+main { position: relative; flex: 1; min-height: 0; }
+#map { position: absolute; inset: 0; background: #eef1f3; }
+
+#legend, #panel, #hint { position: absolute; z-index: 1; background: #fff; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 2px 8px #0002; }
+#legend { left: 10px; bottom: 10px; padding: 8px 12px; max-width: 270px; font-size: 13px; }
+#legend summary { font-weight: 600; cursor: pointer; }
+#legend ul { list-style: none; margin: 6px 0; padding: 0; }
+#legend li, #legend p { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+#legend em { font-style: normal; }
+#legend span { width: 18px; height: 12px; border: 1px solid #0003; flex: none; }
+#legend span { opacity: var(--fill-opacity, 1); }
+#legend .gray { background: repeating-linear-gradient(45deg, #bbb 0 3px, #e4e4e4 3px 6px); }
+#legend .reasons { margin-left: 26px; }
+
+#panel { top: 10px; right: 10px; width: 300px; max-height: calc(100% - 20px); overflow: auto; padding: 12px 14px; }
+#panel button { float: right; padding: 0 8px; }
+#panel dl { margin: 0; }
+#panel dt { font-size: 12px; color: #555; margin-top: 8px; }
+#panel dd { margin: 0; font-size: 16px; font-weight: 600; }
+#panel .message { margin: 10px 0 0; }
+#panel .message:empty { display: none; }
+#hint { top: 10px; right: 10px; margin: 0; padding: 6px 10px; font-size: 13px; }
+
+footer { padding: 6px 14px 10px; font-size: 12px; color: #444; }
+footer p { margin: 2px 0; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 16px; }
+  #legend { max-width: calc(100% - 20px); }
+  #panel { top: auto; right: 0; bottom: 0; left: 0; width: auto; max-height: 75%; border-radius: 12px 12px 0 0; z-index: 2; }
+  #hint { left: 10px; text-align: center; }
+}

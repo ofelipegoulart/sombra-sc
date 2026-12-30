@@ -39,7 +39,7 @@ create table if not exists tracts (
     households_no_trees integer,
     households_trees_not_declared integer,
     pct_no_trees numeric(4,1) check (pct_no_trees between 0 and 100),
-    gray_reason text check (gray_reason in ('no_data', 'suppressed', 'under_30')),
+    gray_reason text check (gray_reason in ('no_data', 'suppressed', 'under_30', 'water')),
     residents integer,
     -- median monthly income of household heads who have an income (not family income)
     median_income_heads_with_income numeric,
@@ -47,13 +47,18 @@ create table if not exists tracts (
     people_60_plus integer,
     geom geometry(MultiPolygon, 4674) not null
 );
+-- occupied private households (v0007), known even where the street survey has no data
+alter table tracts add column if not exists occupied_households integer;
+alter table tracts drop constraint if exists tracts_gray_reason_check;
+alter table tracts add constraint tracts_gray_reason_check
+    check (gray_reason in ('no_data', 'suppressed', 'under_30', 'water'));
 """
 
 COLUMNS = [
     "tract_code", "city_code", "neighborhood", "situation", "households",
     "households_no_trees", "households_trees_not_declared", "pct_no_trees",
     "gray_reason", "residents", "median_income_heads_with_income",
-    "children_0_9", "people_60_plus",
+    "children_0_9", "people_60_plus", "occupied_households",
 ]
 
 
@@ -83,6 +88,11 @@ def shade(trees):
     if no_trees is None:
         return None, "suppressed"
     return round(100 * no_trees / households, 1), None
+
+
+def is_water(shape):
+    """Bays, lagoons and sea: no urban or rural situation and nobody living there."""
+    return shape["SITUACAO"] is None and shape["v0001"] == 0
 
 
 def read_csv(pattern, city_code):
@@ -143,6 +153,8 @@ def build(city_code=CITY_CODE):
     for code, shape in sorted(tracts.items()):
         tree, money, people = trees.get(code), income.get(code), age.get(code)
         pct, reason = shade(tree)
+        if reason == "no_data" and is_water(shape):
+            reason = "water"  # not missing data: there is no street to survey
         records.append((
             code,
             city_code,
@@ -157,6 +169,7 @@ def build(city_code=CITY_CODE):
             number(money["V06006"], float) if money else None,
             total(number(people["V01031"]), number(people["V01032"])) if people else None,
             total(number(people["V01040"]), number(people["V01041"])) if people else None,
+            shape["v0007"],
         ))
     return records, polygons
 

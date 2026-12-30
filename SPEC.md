@@ -103,6 +103,13 @@ the tolerance or the test.
    streets only. Backyards and nearby forest are not included."
 4. Make it work on a phone screen.
 5. Add a section to the README with a screenshot and how to open the map.
+6. Show a discreet street map behind the tracts, with a button to hide it,
+   keeping the tracts working without internet.
+7. For tracts with fewer than 30 surveyed households, or gray with 1 to 29
+   occupied households, export only the neighborhood and the gray
+   reason.
+8. Do not draw water tracts with no residents, nor count them as no data.
+9. Keep neighborhood and street names above the colors.
 
 ### Phase B is done when
 
