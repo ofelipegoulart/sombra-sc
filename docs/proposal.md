@@ -29,6 +29,8 @@ The morning of December 25, 2026 shows why it is worth it. In downtown Joinville
 
 ![Joinville on December 25, 2026: satellite image and surface temperature](joinville-satellite.png)
 
+*Illustrative. Landsat 9 scene LC09_L2SP_220078_20261225_02_T1, band lwir11, via Microsoft Planetary Computer. Single-pixel readings of surface, not air, temperature: value \* 0.00341802 + 149 - 273.15. A script to reproduce it is planned for Version 3.*
+
 These values are single points. The project uses the median of each tract.
 
 Clouds are the other difficulty. Between November 1 and December 29, 2026, the search returned five satellite passes over Joinville, and only one had less than 40% cloud cover. So every pass is recorded, and discarding happens later, with a clear rule.

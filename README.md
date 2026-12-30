@@ -24,6 +24,8 @@ Joinville and 36.6 °C in a forested area 2.7 km away.
 
 ![Satellite image and surface temperature of Joinville](docs/joinville-satellite.png)
 
+*Illustrative. Landsat 9 scene LC09_L2SP_220078_20261225_02_T1, band lwir11, via Microsoft Planetary Computer. Single-pixel readings of surface, not air, temperature: value \* 0.00341802 + 149 - 273.15. A script to reproduce it is planned for Version 3.*
+
 These are single points on one day. They do not show that missing street trees
 cause the difference, and this version does not analyze temperature.
 
