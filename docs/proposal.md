@@ -142,7 +142,7 @@ Compares the cities of Santa Catarina by the percentage of households, schools a
 
 ### Version 2: one city, tract by tract
 
-Goes down from the city to the census tract. Joinville is the first candidate, because it already has a satellite image with few clouds.
+Goes down from the city to the census tract. Florianópolis comes first.
 
 - Trees, income, age and tract boundaries, filtered to the city
 - Boundaries in PostGIS, joined to the data by tract code

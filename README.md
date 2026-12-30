@@ -47,6 +47,15 @@ with 100% of its households on streets with no trees, but it has only 196
 surveyed households. The CSV lists every city. The chart only takes cities with
 10,000 or more, so that very small places are not compared with large ones.
 
+## Census tracts (Version 2, in progress)
+
+For Florianópolis, the four IBGE files by census tract are joined into the
+`tracts` table, one row per tract. There is no map yet.
+
+The column `median_income_heads_with_income` is the **median monthly income of
+household heads who have an income**. It is not family income: it leaves out
+what other residents earn, and heads with no income.
+
 ## Run it
 
 You need Docker (running), Python 3.10+ and Git. Run these from the project folder.
@@ -71,12 +80,15 @@ You need Docker (running), Python 3.10+ and Git. Run these from the project fold
    pip install -r requirements.txt
    ```
 
-4. Collect from the IBGE API, build the ranking, draw the chart and test:
+4. Collect from the IBGE API, build the ranking, draw the chart, load the census
+   tracts (the download is about 165 MB) and test:
 
    ```sh
    python collect/ibge_cities.py
    docker compose exec -T db psql -U sombra -d sombra -v ON_ERROR_STOP=1 --csv -f /sql/ranking.sql -o /data/ranking.csv
    python scripts/plot_ranking.py
+   python collect/download_tract_files.py
+   python collect/ibge_tracts.py
    pytest
    ```
 
@@ -107,7 +119,7 @@ The database listens on port 5433. To stop it, run `docker compose down`.
 ## Roadmap
 
 1. **City ranking** (this version, done).
-2. One city, tract by tract, starting with Joinville.
+2. One city, tract by tract, starting with Florianópolis (in progress).
 3. Surface temperature from Landsat satellite images.
 4. A map of where to start planting.
 
