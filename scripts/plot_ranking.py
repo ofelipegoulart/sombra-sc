@@ -47,7 +47,7 @@ def main():
                    color=[HIGHLIGHT] + [OTHER] * (len(shown) - 1))
     ax.bar_label(bars, labels=[f"{v:.1f}%" for v in values], padding=4,
                  color=INK, fontsize=9,
-                 bbox={"facecolor": SURFACE, "edgecolor": "none", "pad": 0.5})
+                 zorder=3, bbox={"facecolor": SURFACE, "edgecolor": "none", "pad": 2})
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xticks([])
@@ -55,12 +55,12 @@ def main():
     ax.tick_params(axis="y", length=0, labelcolor=INK, labelsize=10)
 
     ax.axvline(STATE_AVERAGE, color=MUTED, linewidth=1, linestyle=(0, (4, 3)), zorder=0)
-    ax.text(STATE_AVERAGE, 1.01, f"Santa Catarina average: {STATE_AVERAGE}%",
+    ax.text(STATE_AVERAGE, 1.01, f"Statewide: {STATE_AVERAGE}%",
             transform=ax.get_xaxis_transform(),
             ha="center", va="bottom", color=MUTED, fontsize=9)
 
-    fig.text(0.03, 0.95, "Households on streets with no trees",
-             color=INK, fontsize=15, fontweight="bold")
+    fig.text(0.03, 0.95, f"In {names[0]}, {values[0]:.0f}% of households live on streets with no trees",
+             color=INK, fontsize=14, fontweight="bold")
     fig.text(0.03, 0.912,
              f"Santa Catarina, Brazil: the {len(shown)} largest of the "
              f"{len(eligible(cities))} cities with {MIN_HOUSEHOLDS:,}+ surveyed households",
