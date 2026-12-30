@@ -115,3 +115,11 @@ def test_sum_of_tracts_within_1_percent_of_city_total(con, column, city_total):
     cursor = con.execute(query)
     result = dict(zip((c.name for c in cursor.description), cursor.fetchone()))
     assert float(result[column]) == pytest.approx(city_total, rel=0.01)
+
+
+# City totals from IBGE table 9514 (2022 Census, population by age).
+@pytest.mark.parametrize(
+    "column, city_total", [("children_0_9", 55_065), ("people_60_plus", 91_678)]
+)
+def test_age_groups_within_1_percent_of_city_total(con, column, city_total):
+    assert one(con, f"select sum({column}) from tracts") == pytest.approx(city_total, rel=0.01)
