@@ -113,7 +113,10 @@ The database listens on port 5433. To stop it, run `docker compose down`.
 
 Details in the [proposal](docs/proposal.md).
 
-## Credits
+## Credits and license
 
 Data from [IBGE](https://www.ibge.gov.br/) (2022 Census, tables 9585 and 10051).
 Satellite image: Landsat 9 (USGS), via Microsoft Planetary Computer.
+
+The code is under the [MIT License](LICENSE). The data belongs to its sources,
+and the license does not cover it.
