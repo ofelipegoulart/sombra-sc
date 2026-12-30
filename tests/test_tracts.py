@@ -102,3 +102,15 @@ def test_loading_twice_does_not_duplicate_rows(con, built):
     first = one(con, "select count(*) from tracts")
     tracts.load(con, *built)
     assert one(con, "select count(*) from tracts") == first == len(built[0])
+
+
+# City totals from IBGE table 9585 (SPEC.md). The query is maintained by hand.
+@pytest.mark.parametrize(
+    "column, city_total",
+    [("total_households", 217_221), ("total_no_trees", 119_284), ("pct_no_trees", 54.9)],
+)
+def test_sum_of_tracts_within_1_percent_of_city_total(con, column, city_total):
+    query = (tracts.ROOT / "sql" / "check_city_total.sql").read_text(encoding="utf-8")
+    cursor = con.execute(query)
+    result = dict(zip((c.name for c in cursor.description), cursor.fetchone()))
+    assert float(result[column]) == pytest.approx(city_total, rel=0.01)
