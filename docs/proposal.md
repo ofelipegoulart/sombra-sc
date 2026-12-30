@@ -6,7 +6,7 @@ This project answers that with public data. For each part of a city, it crosses 
 
 ## The problem
 
-According to [NSC Total](https://www.nsctotal.com.br/noticias/brusque-e-a-cidade-menos-arborizada-do-brasil-mostra-levantamento-do-ibge) (in Portuguese), Santa Catarina has the second lowest share of tree-lined streets in the country: 41%, against a national average of 66%. The 2026 summer began with a heat wave that put the coast on red alert ([NSC Total](https://www.nsctotal.com.br/tempo/onda-de-calor-de-ate-42c-coloca-sc-de-norte-a-sul-em-alerta-vermelho-e-defesa-civil-pede-atencao-na-vespera-de-natal), in Portuguese).
+In the 2022 Census, 58.5% of surveyed households in Santa Catarina were on streets with no trees, against 33.2% in Brazil as a whole ([IBGE table 9585](https://servicodados.ibge.gov.br/api/v3/agregados/9585/metadados)). Among the 27 states, only Sergipe has a higher share. The 2026 summer began with a heat wave that put the coast on red alert ([NSC Total](https://www.nsctotal.com.br/tempo/onda-de-calor-de-ate-42c-coloca-sc-de-norte-a-sul-em-alerta-vermelho-e-defesa-civil-pede-atencao-na-vespera-de-natal), in Portuguese).
 
 The lack of shade also reaches schools. The table shows the percentage on streets with no trees at all, in the urban areas surveyed by the 2022 Census:
 

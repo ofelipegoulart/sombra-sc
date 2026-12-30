@@ -14,9 +14,9 @@ were on streets with no trees. Among the cities in the chart, the share goes fro
 
 ## Why it matters
 
-Street trees give shade. [NSC Total](https://www.nsctotal.com.br/noticias/brusque-e-a-cidade-menos-arborizada-do-brasil-mostra-levantamento-do-ibge),
-a local news site (in Portuguese), reports that Santa Catarina has the second
-lowest share of tree-lined streets in Brazil.
+Street trees give shade. In the 2022 Census, 58.5% of surveyed households in Santa
+Catarina were on streets with no trees, against 33.2% in Brazil as a whole
+([IBGE table 9585](https://servicodados.ibge.gov.br/api/v3/agregados/9585/metadados)). Among the 27 states, only Sergipe has a higher share.
 
 Surfaces in a city can differ a lot in temperature. On the morning of
 December 25, 2026, the satellite measured 50.3 °C at a point in downtown
