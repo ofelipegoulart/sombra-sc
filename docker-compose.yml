@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:16
+    image: postgis/postgis:16-3.5
     environment:
       POSTGRES_USER: sombra
       POSTGRES_DB: sombra
@@ -9,7 +9,7 @@ services:
       # 5433 avoids a clash with a PostgreSQL installed on the host
       - "127.0.0.1:5433:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata_postgis:/var/lib/postgresql/data
       - ./sql:/sql:ro
       - ./data:/data
     healthcheck:
@@ -19,4 +19,4 @@ services:
       retries: 30
 
 volumes:
-  pgdata:
+  pgdata_postgis:
