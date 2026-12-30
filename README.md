@@ -91,7 +91,7 @@ The database listens on port 5433. To stop it, run `docker compose down`.
 - **Chart cutoff:** of the cities with 10,000+ surveyed households, only the 15
   with the most households are drawn. It is **not** a list of the 15 worst:
   some smaller cities have higher shares than most of those shown.
-- **State average:** the 58.5% is IBGE's figure for the whole state, not an
+- **Statewide figure:** the 58.5% is IBGE's figure for the whole state, not an
   average of the city percentages.
 
 ## Limitations
