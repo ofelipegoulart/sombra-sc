@@ -136,6 +136,9 @@ The database listens on port 5433. To stop it, run `docker compose down`.
 - **Nearby forest is not counted.** The survey covers street trees, not
   hillsides or backyards. A neighborhood next to a forest, such as Saco dos
   Limões, may be cooler than its number suggests.
+  IBGE disregards elements inside lots and buildings, especially for trees
+  ([survey publication](https://biblioteca.ibge.gov.br/visualizacao/livros/liv102168.pdf),
+  in Portuguese, p. 18).
 - **Busy streets with few homes weigh little.** The percentage counts
   households, not people passing by. A commercial street without shade can
   affect many workers and bus riders and barely change the result.
